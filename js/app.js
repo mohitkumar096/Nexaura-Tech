@@ -28,7 +28,7 @@
   /* ================= 1. CONFIG ================= */
 
   const CONFIG = {
-    API_BASE: "http://localhost:3000",
+    API_BASE: "https://nexaura-server.onrender.com",
     HEALTH_ENDPOINT: "/api/health",   // GET -> { status: "ok" },
     HEALTH_CHECK_TIMEOUT_MS: 4000,    //
     HEALTH_CHECK_INTERVAL_MS: 15000,  //
