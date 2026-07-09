@@ -174,7 +174,7 @@
   const FOOTER_COLUMNS = [
     { title: "Quick Links", links: [{ label: "Why Us", href: "#why" }, { label: "Services", href: "#services" }, { label: "Hire a Developer", href: "#hire" }, { label: "About", href: "#about" }, { label: "Contact", href: "#contact" }] },
     { title: "Services", links: [{ label: "Mobile Apps", href: "#services" }, { label: "Web Apps", href: "#services" }, { label: "Digital Marketing", href: "#services" }, { label: "ERP Software", href: "#services" }] },
-    { title: "Company", links: [{ label: "Careers", href: "#careers" }, { label: "+91 00000 00000" }, { label: "hello@nexauratech.com" }, { label: "Part of Nexaura Verse →", href: "#verse" }] }
+    { title: "Company", links: [{ label: "Careers", href: "#careers" }, { id: "footer-phone", label: "+91 00000 00000" }, { id: "footer-email", label: "hello@nexauratech.com" }, { label: "Part of Nexaura Verse →", href: "#verse" }] }
   ];
 
   // icon key defaults to the platform name (linkedin/instagram/x), which
@@ -588,7 +588,7 @@
         ${FOOTER_COLUMNS.map((col) => `
           <div class="footer-col">
             <h4>${col.title}</h4>
-            <ul>${col.links.map((l) => l.href ? `<li><a href="${l.href}">${l.label}</a></li>` : `<li><span>${l.label}</span></li>`).join("")}</ul>
+            <ul>${col.links.map((l) => l.href ? `<li><a href="${l.href}">${l.label}</a></li>` : `<li><span${l.id ? ` id="${l.id}"` : ""}>${l.label}</span></li>`).join("")}</ul>
           </div>`).join("")}
       </div>
       <div class="container footer-bottom">
@@ -842,6 +842,14 @@
 
     const waFab = qs("#whatsapp-fab");
     if (waFab) waFab.href = whatsappLink();
+
+    // Keep the footer's "Company" column phone/email in sync with the
+    // same backend values used in the Contact section above — these
+    // were previously hardcoded and never updated.
+    const footerPhone = qs("#footer-phone");
+    if (footerPhone) footerPhone.textContent = row.whatsapp || DEFAULT_CONTACT_INFO[0].value;
+    const footerEmail = qs("#footer-email");
+    if (footerEmail) footerEmail.textContent = row.email || DEFAULT_CONTACT_INFO[1].value;
   }
 
   function refreshSocialLinks(rows) {

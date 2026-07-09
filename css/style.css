@@ -37,7 +37,7 @@
 
 /* ---------- Reset ---------- */
 * , *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -893,8 +893,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 760px) {
   .nav-toggle { display: block; }
   .nav-links {
-    position: fixed;
-    top: 68px; left: 0; right: 0;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
     background: var(--navy);
     flex-direction: column;
     align-items: flex-start;
